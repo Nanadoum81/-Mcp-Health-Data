@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Health Research Data Server — live demo pages</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0C0B11; color: #F4F2FA;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55; padding: 64px 20px 48px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; text-align: center; }
+  .eyebrow {
+    display: inline-block; color: #17141F; background: #BDB5D6;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  h1 { font-size: clamp(30px, 5.6vw, 46px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
+  h1 .accent { color: #BDB5D6; }
+  .sub { color: #9A93B3; font-size: 15px; margin: 16px auto 40px; max-width: 560px; }
+  .cards { display: grid; gap: 16px; text-align: left; }
+  a.card {
+    display: block; background: #FFFFFF; color: #17141F; text-decoration: none;
+    border-radius: 20px; padding: 26px 28px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+  }
+  a.card:hover { outline: 3px solid #6C5CA8; }
+  .card h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .card p { color: #55506B; font-size: 15.5px; }
+  .card .go { color: #6C5CA8; font-weight: 700; margin-top: 10px; display: inline-block; }
+  footer { margin-top: 44px; color: #8B84A3; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">MCP Health Research Data Server</span>
+  <h1>One dataset, <span class="accent">two live views</span></h1>
+  <p class="sub">A guarded MCP server over a real public-health dataset
+  (100,000 records, Kaggle 2023). These pages are the human window into
+  the same numbers its tools return.</p>
+  <div class="cards">
+    <a class="card" href="dashboard.html">
+      <h2>The dashboard</h2>
+      <p>The story in 30 seconds: one headline finding, three charts with
+      plain-English takeaways, and one head-to-head comparison.</p>
+      <span class="go">Read the findings &rarr;</span>
+    </a>
+    <a class="card" href="ask.html">
+      <h2>Ask the data</h2>
+      <p>Ask your own questions — prevalence by group, two groups head to
+      head, or a profile lookup — counted live in your browser from the
+      full embedded dataset.</p>
+      <span class="go">Ask a question &rarr;</span>
+    </a>
+  </div>
+  <footer>
+    <p>Research/education demo over a public dataset. Not medical advice.
+    The server code, tests and case study live in this project&rsquo;s
+    GitHub repository.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,242 @@
+TOOLS: dataset_overview, prevalence_by, compare_groups, risk_profile, top_correlations
+
+### dataset_overview({})
+{
+  "dataset": "Diabetes Prediction Dataset (Kaggle, 2023)",
+  "source": "'Diabetes prediction dataset' on Kaggle (by Mohammed Mustafa, published 2023): https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset",
+  "rows": 100000,
+  "columns": 9,
+  "column_names": [
+    "gender",
+    "age",
+    "hypertension",
+    "heart_disease",
+    "smoking_history",
+    "bmi",
+    "HbA1c_level",
+    "blood_glucose_level",
+    "diabetes"
+  ],
+  "outcome": "diabetes (1 = person has diabetes)",
+  "records_with_diabetes": 8500,
+  "overall_prevalence_pct": 8.5,
+  "missing_values_by_column": {
+    "gender": 0,
+    "age": 0,
+    "hypertension": 0,
+    "heart_disease": 0,
+    "smoking_history": 0,
+    "bmi": 0,
+    "HbA1c_level": 0,
+    "blood_glucose_level": 0,
+    "diabetes": 0
+  },
+  "available_factors": [
+    "age_band",
+    "bmi_category",
+    "gender",
+    "glucose_band",
+    "hba1c_band",
+    "heart_disease",
+    "hypertension",
+    "smoking_history"
+  ],
+  "disclaimer": "Empirical share of matching records in this dataset that have diabetes. Research/education demo over a public dataset \u2014 not medical advice, not a diagnosis, and not a prediction for any individual."
+}
+
+### prevalence_by({"factor": "age_band"})
+{
+  "factor": "age_band",
+  "groups": [
+    {
+      "group": "Under 20",
+      "records": 19668,
+      "with_diabetes": 106,
+      "prevalence_pct": 0.54
+    },
+    {
+      "group": "20-29",
+      "records": 12767,
+      "with_diabetes": 168,
+      "prevalence_pct": 1.32
+    },
+    {
+      "group": "30-39",
+      "records": 13052,
+      "with_diabetes": 436,
+      "prevalence_pct": 3.34
+    },
+    {
+      "group": "40-49",
+      "records": 14595,
+      "with_diabetes": 999,
+      "prevalence_pct": 6.84
+    },
+    {
+      "group": "50-59",
+      "records": 14863,
+      "with_diabetes": 1859,
+      "prevalence_pct": 12.51
+    },
+    {
+      "group": "60-69",
+      "records": 11780,
+      "with_diabetes": 2259,
+      "prevalence_pct": 19.18
+    },
+    {
+      "group": "70-79",
+      "records": 7654,
+      "with_diabetes": 1649,
+      "prevalence_pct": 21.54
+    },
+    {
+      "group": "80",
+      "records": 5621,
+      "with_diabetes": 1024,
+      "prevalence_pct": 18.22
+    }
+  ]
+}
+
+### prevalence_by({"factor": "hba1c_band"})
+{
+  "factor": "hba1c_band",
+  "groups": [
+    {
+      "group": "Below 5.7",
+      "records": 37857,
+      "with_diabetes": 0,
+      "prevalence_pct": 0.0
+    },
+    {
+      "group": "5.7 to 6.4",
+      "records": 41346,
+      "with_diabetes": 3309,
+      "prevalence_pct": 8.0
+    },
+    {
+      "group": "6.5 or above",
+      "records": 20797,
+      "with_diabetes": 5191,
+      "prevalence_pct": 24.96
+    }
+  ]
+}
+
+### prevalence_by({"factor": "bmi_category"})
+{
+  "factor": "bmi_category",
+  "groups": [
+    {
+      "group": "Underweight",
+      "records": 8494,
+      "with_diabetes": 64,
+      "prevalence_pct": 0.75
+    },
+    {
+      "group": "Normal",
+      "records": 22219,
+      "with_diabetes": 863,
+      "prevalence_pct": 3.88
+    },
+    {
+      "group": "Overweight",
+      "records": 45751,
+      "with_diabetes": 3340,
+      "prevalence_pct": 7.3
+    },
+    {
+      "group": "Obese",
+      "records": 23536,
+      "with_diabetes": 4233,
+      "prevalence_pct": 17.99
+    }
+  ]
+}
+
+### compare_groups({"factor": "smoking_history", "value_a": "Current smoker", "value_b": "Never smoked"})
+{
+  "factor": "smoking_history",
+  "group_a": {
+    "group": "Current smoker",
+    "records": 9286,
+    "with_diabetes": 948,
+    "prevalence_pct": 10.21
+  },
+  "group_b": {
+    "group": "Never smoked",
+    "records": 35095,
+    "with_diabetes": 3346,
+    "prevalence_pct": 9.53
+  },
+  "relative_risk_a_vs_b": 1.071,
+  "reading": "Diabetes prevalence in 'Current smoker' is 1.071x the prevalence in 'Never smoked' in this dataset."
+}
+
+### compare_groups({"factor": "hypertension", "value_a": "High blood pressure", "value_b": "No high blood pressure"})
+{
+  "factor": "hypertension",
+  "group_a": {
+    "group": "High blood pressure",
+    "records": 7485,
+    "with_diabetes": 2088,
+    "prevalence_pct": 27.9
+  },
+  "group_b": {
+    "group": "No high blood pressure",
+    "records": 92515,
+    "with_diabetes": 6412,
+    "prevalence_pct": 6.93
+  },
+  "relative_risk_a_vs_b": 4.026,
+  "reading": "Diabetes prevalence in 'High blood pressure' is 4.026x the prevalence in 'No high blood pressure' in this dataset."
+}
+
+### risk_profile({"age_band": "60-69", "bmi_category": "Obese", "smoking_history": "Former smoker", "hypertension": true})
+{
+  "profile": {
+    "age_band": "60-69",
+    "bmi_category": "Obese",
+    "smoking_history": "Former smoker",
+    "hypertension": "High blood pressure"
+  },
+  "matching_records": 197,
+  "with_diabetes": 82,
+  "share_with_diabetes_pct": 41.62,
+  "baseline_all_records_pct": 8.5,
+  "note": "Empirical share of matching records in this dataset that have diabetes. Research/education demo over a public dataset \u2014 not medical advice, not a diagnosis, and not a prediction for any individual."
+}
+
+### top_correlations({"n": 5})
+{
+  "outcome": "diabetes",
+  "method": "Pearson correlation of each numeric feature with the diabetes outcome across all records (text fields such as gender and smoking history are not numeric and are covered by the prevalence tools instead)",
+  "top_factors": [
+    {
+      "feature": "blood_glucose_level",
+      "correlation": 0.4196
+    },
+    {
+      "feature": "HbA1c_level",
+      "correlation": 0.4007
+    },
+    {
+      "feature": "age",
+      "correlation": 0.258
+    },
+    {
+      "feature": "bmi",
+      "correlation": 0.2144
+    },
+    {
+      "feature": "hypertension",
+      "correlation": 0.1978
+    }
+  ]
+}
+
+### prevalence_by({"factor": "zipcode"})
+{
+  "error": "Invalid factor: 'zipcode'. Valid options: age_band, bmi_category, gender, glucose_band, hba1c_band, heart_disease, hypertension, smoking_history"
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What 100,000 health records reveal about diabetes — MCP Health Research Data Server</title>
+<style>
+  :root {
+    --bg: #0C0B11;
+    --panel-dark: #17141F;
+    --ink: #17141F;
+    --lav: #BDB5D6;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: #F4F2FA;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    padding: 56px 20px 48px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 30px; }
+  .eyebrow {
+    display: inline-block;
+    color: var(--ink);
+    background: var(--lav);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(30px, 5.6vw, 50px); font-weight: 800;
+    letter-spacing: -0.02em; line-height: 1.12;
+  }
+  h1 .accent { color: var(--lav); }
+  .source { color: #9A93B3; font-size: 14px; margin-top: 14px; }
+
+  .headline {
+    font-size: clamp(21px, 3.6vw, 28px);
+    font-weight: 600; line-height: 1.4; letter-spacing: -0.01em;
+    text-align: center;
+    max-width: 760px; margin: 38px auto 8px;
+  }
+
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    justify-content: center; align-items: flex-start; text-align: center;
+    margin: 30px 0 6px;
+  }
+  .stat { flex: 1 1 200px; padding: 10px 8px; }
+  .stat .num { font-size: clamp(38px, 6vw, 54px); font-weight: 800;
+               letter-spacing: -0.02em; line-height: 1.05; color: #FFFFFF; }
+  .stat .num .unit { color: var(--lav); }
+  .stat .lbl { color: #B9B2D1; font-size: 14.5px; margin-top: 6px; }
+  .donut-svg { width: 168px; height: 168px; display: block; margin: 0 auto; }
+
+  .story { margin-top: 58px; }
+  .story h2 {
+    font-size: clamp(23px, 4vw, 31px); font-weight: 800;
+    letter-spacing: -0.015em; line-height: 1.2; margin-bottom: 8px;
+  }
+  .story .sub { color: var(--lav); font-size: 16.5px; font-weight: 500; margin-bottom: 20px; }
+  .card {
+    background: var(--card); color: var(--ink);
+    border-radius: 20px; padding: 26px 26px 20px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+  }
+  .card svg { width: 100%; height: auto; display: block; }
+  .card svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .takeaway {
+    margin-top: 18px; font-size: 17.5px; line-height: 1.55;
+    color: #E7E3F5; max-width: 720px;
+  }
+  .takeaway strong { color: #FFFFFF; }
+
+  .compare-num {
+    font-size: clamp(52px, 9vw, 84px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1; color: var(--lav);
+    text-align: center; margin: 6px 0 10px;
+  }
+  .compare-sentence {
+    font-size: clamp(18px, 3vw, 22px); font-weight: 600;
+    text-align: center; line-height: 1.45;
+    max-width: 680px; margin: 0 auto 22px;
+  }
+
+  details.details {
+    margin-top: 64px;
+    background: var(--panel-dark); border: 1px solid #2A2539;
+    border-radius: 20px; padding: 8px 26px 26px;
+  }
+  details.details summary {
+    cursor: pointer; font-size: 17px; font-weight: 700;
+    padding: 18px 0 10px; color: #F4F2FA;
+  }
+  details.details summary::marker { color: var(--lav); }
+  details.details h3 { font-size: 16.5px; margin: 22px 0 8px; }
+  details.details p { color: #C9C3DE; font-size: 14.5px; margin-bottom: 10px; }
+  details.details .card { margin-top: 6px; }
+  .how { display: grid; gap: 12px; margin-top: 8px; }
+  .how p { margin: 0; }
+  .how .n { color: var(--lav); font-weight: 800; font-size: 12px;
+            letter-spacing: 0.1em; text-transform: uppercase; }
+
+  footer { margin-top: 44px; text-align: center; color: #8B84A3; font-size: 13px; }
+  footer .gen { margin-top: 6px; color: #6E6884; font-size: 12.5px; }
+  @media (max-width: 480px) {
+    body { padding: 38px 14px 36px; }
+    .card { padding: 18px 14px 14px; }
+    .story { margin-top: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">MCP Health Research Data Server</span>
+    <h1>What 100,000 health records<br>reveal about <span class="accent">diabetes</span></h1>
+    <p class="source">Data: &ldquo;Diabetes prediction dataset&rdquo; (Kaggle, 2023, by Mohammed Mustafa) &middot; 100,000 records &middot; explored through guarded MCP tools</p>
+    <p class="source" style="margin-top:10px"><a href="ask.html" style="color:#BDB5D6">Ask the data a question &rarr;</a> &mdash; count the answers live from the same records</p>
+  </header>
+
+  <p class="headline">In 100,000 recent health records, diabetes tracks most strongly with blood glucose and HbA1c (long-term blood sugar) — and it climbs from 0.54% in people under 20 to 21.54% in people in their 70s.</p>
+
+  <section class="stats">
+    <div class="stat"><div class="num">100,000</div><div class="lbl">health records<br>in the dataset</div></div>
+    <div class="stat"><svg viewBox="0 0 168 168" role="img" xmlns="http://www.w3.org/2000/svg" class="donut-svg"><circle cx="84.0" cy="84.0" r="62" fill="none" stroke="#2A2539" stroke-width="26"/><circle cx="84.0" cy="84.0" r="62" fill="none" stroke="#8F83B8" stroke-width="26" pathLength="100" stroke-dasharray="8.5 91.5" transform="rotate(-90 84.0 84.0)"/><text x="84.0" y="95.0" text-anchor="middle" font-size="34" font-weight="800" fill="#FFFFFF">8.5%</text></svg><div class="lbl">of people in the data<br>have diabetes</div></div>
+    <div class="stat"><div class="num">1 in 12</div><div class="lbl">people in the data<br>has diabetes</div></div>
+  </section>
+
+  <section class="story">
+    <h2>Diabetes becomes more common with age</h2>
+    <p class="sub">Share of each age group that has diabetes.</p>
+    <div class="card"><svg viewBox="0 0 780 360" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="48" y1="324.0" x2="770" y2="324.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="328.5" text-anchor="end" font-size="13" fill="#55506B">0%</text><line x1="48" y1="266.4" x2="770" y2="266.4" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="270.9" text-anchor="end" font-size="13" fill="#55506B">5%</text><line x1="48" y1="208.8" x2="770" y2="208.8" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="213.3" text-anchor="end" font-size="13" fill="#55506B">10%</text><line x1="48" y1="151.2" x2="770" y2="151.2" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="155.7" text-anchor="end" font-size="13" fill="#55506B">15%</text><line x1="48" y1="93.6" x2="770" y2="93.6" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="98.1" text-anchor="end" font-size="13" fill="#55506B">20%</text><line x1="48" y1="36.0" x2="770" y2="36.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="40.5" text-anchor="end" font-size="13" fill="#55506B">25%</text><line x1="48" y1="324" x2="770" y2="324" stroke="#D9D4EA" stroke-width="1.5"/><path d="M67.0,324.0 L67.0,324.0 Q67.0,317.8 73.2,317.8 L113.1,317.8 Q119.3,317.8 119.3,324.0 L119.3,324.0 Z" fill="#8F83B8"/><text x="93.1" y="348" text-anchor="middle" font-size="14" fill="#55506B">Under 20</text><path d="M157.2,324.0 L157.2,315.8 Q157.2,308.8 164.2,308.8 L202.5,308.8 Q209.5,308.8 209.5,315.8 L209.5,324.0 Z" fill="#8F83B8"/><text x="183.4" y="348" text-anchor="middle" font-size="14" fill="#55506B">20s</text><path d="M247.5,324.0 L247.5,292.5 Q247.5,285.5 254.5,285.5 L292.8,285.5 Q299.8,285.5 299.8,292.5 L299.8,324.0 Z" fill="#8F83B8"/><text x="273.6" y="348" text-anchor="middle" font-size="14" fill="#55506B">30s</text><path d="M337.7,324.0 L337.7,252.2 Q337.7,245.2 344.7,245.2 L383.0,245.2 Q390.0,245.2 390.0,252.2 L390.0,324.0 Z" fill="#8F83B8"/><text x="363.9" y="348" text-anchor="middle" font-size="14" fill="#55506B">40s</text><path d="M428.0,324.0 L428.0,186.9 Q428.0,179.9 435.0,179.9 L473.3,179.9 Q480.3,179.9 480.3,186.9 L480.3,324.0 Z" fill="#8F83B8"/><text x="454.1" y="348" text-anchor="middle" font-size="14" fill="#55506B">50s</text><path d="M518.2,324.0 L518.2,110.0 Q518.2,103.0 525.2,103.0 L563.5,103.0 Q570.5,103.0 570.5,110.0 L570.5,324.0 Z" fill="#8F83B8"/><text x="544.4" y="348" text-anchor="middle" font-size="14" fill="#55506B">60s</text><path d="M608.5,324.0 L608.5,82.9 Q608.5,75.9 615.5,75.9 L653.8,75.9 Q660.8,75.9 660.8,82.9 L660.8,324.0 Z" fill="#6C5CA8"/><text x="634.6" y="65.9" text-anchor="middle" font-size="16" font-weight="700" fill="#17141F">21.54%</text><text x="634.6" y="348" text-anchor="middle" font-size="14" fill="#55506B">70s</text><path d="M698.7,324.0 L698.7,121.1 Q698.7,114.1 705.7,114.1 L744.0,114.1 Q751.0,114.1 751.0,121.1 L751.0,324.0 Z" fill="#8F83B8"/><text x="724.9" y="348" text-anchor="middle" font-size="14" fill="#55506B">Age 80</text></svg></div>
+    <p class="takeaway">From 0.54% in people under 20 to 21.54% in people in their 70s — roughly 40x higher. Age alone changes the picture more than almost anything else here.</p>
+  </section>
+
+  <section class="story">
+    <h2>Blood sugar tells the clearest story</h2>
+    <p class="sub">Share of people with diabetes at each blood glucose level (mg/dL, a recent blood-sugar reading).</p>
+    <div class="card"><svg viewBox="0 0 780 360" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="48" y1="324.0" x2="770" y2="324.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="328.5" text-anchor="end" font-size="13" fill="#55506B">0%</text><line x1="48" y1="252.0" x2="770" y2="252.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="256.5" text-anchor="end" font-size="13" fill="#55506B">10%</text><line x1="48" y1="180.0" x2="770" y2="180.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="184.5" text-anchor="end" font-size="13" fill="#55506B">20%</text><line x1="48" y1="108.0" x2="770" y2="108.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="112.5" text-anchor="end" font-size="13" fill="#55506B">30%</text><line x1="48" y1="36.0" x2="770" y2="36.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="40.5" text-anchor="end" font-size="13" fill="#55506B">40%</text><line x1="48" y1="324" x2="770" y2="324" stroke="#D9D4EA" stroke-width="1.5"/><path d="M108.3,324.0 L108.3,309.1 Q108.3,302.1 115.3,302.1 L221.3,302.1 Q228.3,302.1 228.3,309.1 L228.3,324.0 Z" fill="#8F83B8"/><text x="168.3" y="348" text-anchor="middle" font-size="14" fill="#55506B">Under 140</text><path d="M349.0,324.0 L349.0,279.6 Q349.0,272.6 356.0,272.6 L462.0,272.6 Q469.0,272.6 469.0,279.6 L469.0,324.0 Z" fill="#8F83B8"/><text x="409.0" y="348" text-anchor="middle" font-size="14" fill="#55506B">140-199</text><path d="M589.7,324.0 L589.7,71.2 Q589.7,64.2 596.7,64.2 L702.7,64.2 Q709.7,64.2 709.7,71.2 L709.7,324.0 Z" fill="#6C5CA8"/><text x="649.7" y="54.2" text-anchor="middle" font-size="16" font-weight="700" fill="#17141F">36.08%</text><text x="649.7" y="348" text-anchor="middle" font-size="14" fill="#55506B">200 or more</text></svg></div>
+    <p class="takeaway">At a blood glucose of 200 or more, 36.08% of people have diabetes — about 12x the rate below 140 (3.04%). No other single measure separates the groups this sharply.</p>
+  </section>
+
+  <section class="story">
+    <h2>Weight matters too</h2>
+    <p class="sub">Share of people with diabetes in each body-weight range (BMI).</p>
+    <div class="card"><svg viewBox="0 0 780 360" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="48" y1="324.0" x2="770" y2="324.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="328.5" text-anchor="end" font-size="13" fill="#55506B">0%</text><line x1="48" y1="252.0" x2="770" y2="252.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="256.5" text-anchor="end" font-size="13" fill="#55506B">5%</text><line x1="48" y1="180.0" x2="770" y2="180.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="184.5" text-anchor="end" font-size="13" fill="#55506B">10%</text><line x1="48" y1="108.0" x2="770" y2="108.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="112.5" text-anchor="end" font-size="13" fill="#55506B">15%</text><line x1="48" y1="36.0" x2="770" y2="36.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="40.5" text-anchor="end" font-size="13" fill="#55506B">20%</text><line x1="48" y1="324" x2="770" y2="324" stroke="#D9D4EA" stroke-width="1.5"/><path d="M85.9,324.0 L85.9,320.2 Q85.9,313.2 92.9,313.2 L183.6,313.2 Q190.6,313.2 190.6,320.2 L190.6,324.0 Z" fill="#8F83B8"/><text x="138.2" y="348" text-anchor="middle" font-size="14" fill="#55506B">Underweight</text><path d="M266.4,324.0 L266.4,275.1 Q266.4,268.1 273.4,268.1 L364.1,268.1 Q371.1,268.1 371.1,275.1 L371.1,324.0 Z" fill="#8F83B8"/><text x="318.8" y="348" text-anchor="middle" font-size="14" fill="#55506B">Normal</text><path d="M446.9,324.0 L446.9,225.9 Q446.9,218.9 453.9,218.9 L544.6,218.9 Q551.6,218.9 551.6,225.9 L551.6,324.0 Z" fill="#8F83B8"/><text x="499.2" y="348" text-anchor="middle" font-size="14" fill="#55506B">Overweight</text><path d="M627.4,324.0 L627.4,71.9 Q627.4,64.9 634.4,64.9 L725.1,64.9 Q732.1,64.9 732.1,71.9 L732.1,324.0 Z" fill="#6C5CA8"/><text x="679.8" y="54.9" text-anchor="middle" font-size="16" font-weight="700" fill="#17141F">17.99%</text><text x="679.8" y="348" text-anchor="middle" font-size="14" fill="#55506B">Obese</text></svg></div>
+    <p class="takeaway">17.99% of people in the obese range have diabetes, compared with 3.88% at a normal weight — about 4.6x.</p>
+  </section>
+
+  <section class="story">
+    <h2>High blood pressure changes the picture</h2>
+    <div class="compare-num">4.0&times;</div>
+    <p class="compare-sentence">People with high blood pressure have diabetes at 4.0x the rate of people without it — 27.9% vs. 6.93%.</p>
+    <div class="card"><svg viewBox="0 0 780 360" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="48" y1="324.0" x2="770" y2="324.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="328.5" text-anchor="end" font-size="13" fill="#55506B">0%</text><line x1="48" y1="276.0" x2="770" y2="276.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="280.5" text-anchor="end" font-size="13" fill="#55506B">5%</text><line x1="48" y1="228.0" x2="770" y2="228.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="232.5" text-anchor="end" font-size="13" fill="#55506B">10%</text><line x1="48" y1="180.0" x2="770" y2="180.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="184.5" text-anchor="end" font-size="13" fill="#55506B">15%</text><line x1="48" y1="132.0" x2="770" y2="132.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="136.5" text-anchor="end" font-size="13" fill="#55506B">20%</text><line x1="48" y1="84.0" x2="770" y2="84.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="88.5" text-anchor="end" font-size="13" fill="#55506B">25%</text><line x1="48" y1="36.0" x2="770" y2="36.0" stroke="#ECE9F5" stroke-width="1"/><text x="39" y="40.5" text-anchor="end" font-size="13" fill="#55506B">30%</text><line x1="48" y1="324" x2="770" y2="324" stroke="#D9D4EA" stroke-width="1.5"/><path d="M143.5,324.0 L143.5,63.2 Q143.5,56.2 150.5,56.2 L306.5,56.2 Q313.5,56.2 313.5,63.2 L313.5,324.0 Z" fill="#6C5CA8"/><text x="228.5" y="46.2" text-anchor="middle" font-size="16" font-weight="700" fill="#17141F">27.9%</text><text x="228.5" y="348" text-anchor="middle" font-size="14" fill="#55506B">With high blood pressure</text><path d="M504.5,324.0 L504.5,264.5 Q504.5,257.5 511.5,257.5 L667.5,257.5 Q674.5,257.5 674.5,264.5 L674.5,324.0 Z" fill="#8F83B8"/><text x="589.5" y="247.5" text-anchor="middle" font-size="16" font-weight="700" fill="#17141F">6.93%</text><text x="589.5" y="348" text-anchor="middle" font-size="14" fill="#55506B">Without high blood pressure</text></svg></div>
+  </section>
+
+  <details class="details">
+    <summary>The details: full ranking, smoking, and how these numbers were computed</summary>
+
+    <h3>Everything that tracks with diabetes, ranked</h3>
+    <p>Each measure below was compared against the diabetes outcome across all 100,000 records (Pearson correlation: 0 means no relationship, higher means a stronger one). Only numeric measures can be ranked this way; things like smoking history are covered by the prevalence tools instead.</p>
+    <div class="card"><svg viewBox="0 0 780 362" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="302.0" y1="8" x2="302.0" y2="332" stroke="#ECE9F5" stroke-width="1"/><text x="302.0" y="354" text-anchor="middle" font-size="12.5" fill="#55506B">0</text><line x1="386.0" y1="8" x2="386.0" y2="332" stroke="#ECE9F5" stroke-width="1"/><text x="386.0" y="354" text-anchor="middle" font-size="12.5" fill="#55506B">0.1</text><line x1="470.0" y1="8" x2="470.0" y2="332" stroke="#ECE9F5" stroke-width="1"/><text x="470.0" y="354" text-anchor="middle" font-size="12.5" fill="#55506B">0.2</text><line x1="554.0" y1="8" x2="554.0" y2="332" stroke="#ECE9F5" stroke-width="1"/><text x="554.0" y="354" text-anchor="middle" font-size="12.5" fill="#55506B">0.3</text><line x1="638.0" y1="8" x2="638.0" y2="332" stroke="#ECE9F5" stroke-width="1"/><text x="638.0" y="354" text-anchor="middle" font-size="12.5" fill="#55506B">0.4</text><line x1="722.0" y1="8" x2="722.0" y2="332" stroke="#ECE9F5" stroke-width="1"/><text x="722.0" y="354" text-anchor="middle" font-size="12.5" fill="#55506B">0.5</text><text x="290" y="40.0" text-anchor="end" font-size="14.5" fill="#17141F">Blood glucose (recent blood sugar)</text><path d="M302.0,20.0 L648.8,20.0 Q654.8,20.0 654.8,26.0 L654.8,44.0 Q654.8,50.0 648.8,50.0 L302.0,50.0 Z" fill="#6C5CA8"/><text x="663.8" y="40.5" font-size="14.5" font-weight="700" fill="#17141F">0.42</text><text x="290" y="94.0" text-anchor="end" font-size="14.5" fill="#17141F">HbA1c (long-term blood sugar)</text><path d="M302.0,74.0 L632.8,74.0 Q638.8,74.0 638.8,80.0 L638.8,98.0 Q638.8,104.0 632.8,104.0 L302.0,104.0 Z" fill="#8F83B8"/><text x="647.8" y="94.5" font-size="14.5" font-weight="700" fill="#17141F">0.401</text><text x="290" y="148.0" text-anchor="end" font-size="14.5" fill="#17141F">Age</text><path d="M302.0,128.0 L512.7,128.0 Q518.7,128.0 518.7,134.0 L518.7,152.0 Q518.7,158.0 512.7,158.0 L302.0,158.0 Z" fill="#8F83B8"/><text x="527.7" y="148.5" font-size="14.5" font-weight="700" fill="#17141F">0.258</text><text x="290" y="202.0" text-anchor="end" font-size="14.5" fill="#17141F">Body weight (BMI)</text><path d="M302.0,182.0 L475.8,182.0 Q481.8,182.0 481.8,188.0 L481.8,206.0 Q481.8,212.0 475.8,212.0 L302.0,212.0 Z" fill="#8F83B8"/><text x="490.8" y="202.5" font-size="14.5" font-weight="700" fill="#17141F">0.214</text><text x="290" y="256.0" text-anchor="end" font-size="14.5" fill="#17141F">High blood pressure</text><path d="M302.0,236.0 L462.3,236.0 Q468.3,236.0 468.3,242.0 L468.3,260.0 Q468.3,266.0 462.3,266.0 L302.0,266.0 Z" fill="#8F83B8"/><text x="477.3" y="256.5" font-size="14.5" font-weight="700" fill="#17141F">0.198</text><text x="290" y="310.0" text-anchor="end" font-size="14.5" fill="#17141F">Heart disease</text><path d="M302.0,290.0 L440.5,290.0 Q446.5,290.0 446.5,296.0 L446.5,314.0 Q446.5,320.0 440.5,320.0 L302.0,320.0 Z" fill="#8F83B8"/><text x="455.5" y="310.5" font-size="14.5" font-weight="700" fill="#17141F">0.172</text></svg></div>
+
+    <h3>And smoking?</h3>
+    <p>Smoking is the surprise: current smokers (10.21%) barely differ from never-smokers (9.53%) in this data — a ratio of just 1.1x. Former smokers sit higher, at 17% (1.8x never-smokers). These are snapshots, not timelines: the data cannot say which came first, and people often quit smoking after a diagnosis.</p>
+
+    <h3>How it works</h3>
+    <div class="how">
+      <p><span class="n">Step 1 — MCP server.</span> A Python (FastMCP) server exposes this dataset over the Model Context Protocol, stdio transport.</p>
+      <p><span class="n">Step 2 — Guarded tools.</span> Five validated tools — overview, prevalence, group comparisons, risk profile, correlations. Inputs are checked before data is touched; there is no arbitrary code or query endpoint.</p>
+      <p><span class="n">Step 3 — This view.</span> Every number and chart on this page is computed from the same CSV by scripts/build_dashboard.py, using the same analysis functions the MCP tools call — and drawn as inline SVG by the script itself, so the page needs no JavaScript, no CDN and no network access to display.</p>
+    </div>
+
+    <h3>About this data</h3>
+    <p>The &ldquo;Diabetes prediction dataset&rdquo; was published on Kaggle in 2023 by Mohammed Mustafa: 100,000 records with age, gender, body mass index, smoking history, high blood pressure, heart disease, HbA1c and blood glucose, and whether the person has diabetes. The associations shown are correlational — they describe this dataset, and do not by themselves prove cause and effect.</p>
+  </details>
+
+  <footer>
+    <p>Research/education demo over a public dataset (Kaggle, 2023). Not medical advice, not a diagnostic tool, and not a prediction for any individual.</p>
+    <p class="gen">Generated by scripts/build_dashboard.py from data/diabetes_prediction_dataset.csv — no hand-entered statistics, no external resources loaded.</p>
+  </footer>
+
+</div>
+</body>
+</html>
